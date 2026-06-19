@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Chess Simulator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1>Chess Simulator</h1>
+      <p class="subtitle">A browser-based chess simulator built with JavaScript</p>
+    </header>
+
+    
+
+    <section class="status-panel">
+      <p id="turn-display">White's turn</p>
+      <p id="message"></p>
+    </section>
+
+    <section class="controls-panel">
+  <button id="restart-button">Restart Game</button>
+  <button id="undo-button">Undo Move</button>
+  <button id="sound-button">Sound: On</button>
+</section>
+
+    <section id="theme-controls">
+      <label for="theme-select">Board Theme:</label>
+
+      <select id="theme-select">
+        <option value="classic">Classic</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="dark">Dark</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <label for="light-color">Light:</label>
+      <input type="color" id="light-color" value="#f0d9b5" />
+
+      <label for="dark-color">Dark:</label>
+      <input type="color" id="dark-color" value="#b58863" />
+    </section>
+
+    <section class="music-panel">
+  <p>Background Music</p>
+
+  <audio id="background-music" loop>
+    <source src="music/background-music.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <button id="music-button">Play Music</button>
+
+   <div class="volume-control">
+    <label for="volume-slider">Volume</label>
+    <input
+      type="range"
+      id="volume-slider"
+      min="0"
+      max="100"
+      value="50"
+    />
+    <span id="volume-value">50%</span>
+  </div>
+</section>
+
+    <section id="captured-area">
+      <div class="captured-card">
+        <h3>White captured</h3>
+        <p id="white-captured"></p>
+      </div>
+
+      <div class="captured-card">
+        <h3>Black captured</h3>
+        <p id="black-captured"></p>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div id="board"></div>
+
+      <div id="move-history-container">
+        <h2>Move History</h2>
+        <ol id="move-history"></ol>
+      </div>
+    </section>
+  </main>
+
+
+<audio id="move-sound" src="sounds/move.mp3" preload="auto"></audio>
+<audio id="capture-sound" src="sounds/capture.mp3" preload="auto"></audio>
+<audio id="check-sound" src="sounds/check.mp3" preload="auto"></audio>
+<audio id="checkmate-sound" src="sounds/checkmate.mp3" preload="auto"></audio>
+<audio id="illegal-sound" src="sounds/illegal.mp3" preload="auto"></audio>
+<audio id="promote-sound" src="sounds/promote.mp3" preload="auto"></audio>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
